@@ -42,12 +42,23 @@ app.use(passUserToView)
 
 // ---------------- ROUTES ------------------- //
 app.get('/', authCtrl.home)
+
 app.get('/auth/signup', authCtrl.showSignUpForm)
+
 app.post('/auth/signup', authCtrl.signUp)
+
 app.get('/auth/signin', authCtrl.showSignInForm)
+
 app.post('/auth/signin', authCtrl.signIn)
+
 app.delete('/auth/signout', authCtrl.signOut)
+
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+
+
+app.get('/*splat', (req, res) => {
+    res.render('error.ejs', { message: '404 Page Not Found' })
+})
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
