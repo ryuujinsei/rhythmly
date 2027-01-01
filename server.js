@@ -61,6 +61,8 @@ app.get('/songs/new', songsCtrl.showNewForm)
 
 app.post('/songs', songsCtrl.creat)
 
+app.get('/songs/:songId', songsCtrl.show)
+
 
 app.get('/*splat', (req, res) => {
     res.render('error.ejs', { message: '404 Page Not Found' })

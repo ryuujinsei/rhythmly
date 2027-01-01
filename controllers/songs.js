@@ -18,9 +18,18 @@ const creat = async (req, res) => {
     res.redirect('/songs')
 }
 
+const show = async (req, res) => {
+    const foundSong = await Song.findById(req.params.songId)
+    if (!foundSong) {
+        return res.render('error.ejs', {message: 'Song not found'})
+    }
+    res.render('songs/show.ejs', {song: foundSong})
+}
+
 module.exports = {
     index,
     showNewForm,
-    creat
+    creat,
+    show
 
 }

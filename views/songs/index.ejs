@@ -12,7 +12,7 @@
                         <img src="<%= song.coverImage %>" alt="<%= song.title %> cover">
                         <h2><%= song.title %></h2>
                         <p><%= song.artist %> | <%= song.genre %></p>
-
+                        <a class="button" href="/songs/<%= song._id %>">View song</a>
                     </article>
                 <% }) %>
             </div>
