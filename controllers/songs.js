@@ -26,10 +26,41 @@ const show = async (req, res) => {
     res.render('songs/show.ejs', {song: foundSong})
 }
 
+const edit = async (req, res) => {
+    const foundSong = await Song.findById(req.params.songId)
+    if(!foundSong) {
+        return res.render('error.ejs', {message: 'Song not found'})
+    }
+    res.render('songs/edit.ejs', {song: foundSong})
+}
+
+const update = async (req, res) => {
+    const foundSong = await Song.findById(req.params.songId)
+    if (!foundSong) {
+        return res.render('error.ejs', {message: 'Song not found'})
+    }
+
+    await Song.findByIdAndUpdate(req.params.songId, req.body)
+    res.redirect(`/songs/${req.params.songId}`)
+}
+
+const deleteSong = async (req, res) => {
+    const foundSong = await Song.findById(req.params.songId)
+    if (!foundSong) {
+        return res.render('error.ejs', {message: 'Song not found'})
+    }
+
+    await Song.findByIdAndDelete(req.params.songId)
+    res.redirect('/songs')
+}
+
 module.exports = {
     index,
     showNewForm,
     creat,
-    show
+    show,
+    edit,
+    update,
+    deleteSong
 
 }

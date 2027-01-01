@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>Edit song</h1>
+        <form action="/songs/<%= song._id %>?_method=PUT" method="POST">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" value="<%= song.title %>" required>
+        
+            <label for="artist">Artist</label>
+            <input id="artist" name="artist" type="text" value="<%= song.artist %>" required>
+
+            <label for="album">Album</label>
+            <input id="album" name="album" type="text" value="<%= song.album %>" required>
+            
+            <label for="genre">Genre</label>
+            <select id="genre" name="genre" required>
+                <option value="Pop">Pop</option>
+                <option value="Hip-Hop">Hip-Hop</option>
+                <option value="Rock">Rock</option>
+                <option value="R&B">R&B</option>
+                <option value="Arabic">Arabic</option>
+            </select>
+            <br >
+
+            <label for="releaseYear">Release year</label>
+            <input id="releaseYear" name="releaseYear" type="number" min="1900" value="<%= song.releaseYear%>"  required>
+
+            <label for="coverImage">Cover image URL</label>
+            <input id="coverImage" name="coverImage" type="text" value="<%= song.coverImage %>">
+
+            <button type="submit">Save changes</button>
+        </form>
+    </main>
+</body>
+</html>

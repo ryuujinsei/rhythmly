@@ -63,6 +63,12 @@ app.post('/songs', songsCtrl.creat)
 
 app.get('/songs/:songId', songsCtrl.show)
 
+app.get('/songs/:songId/edit', songsCtrl.edit)
+
+app.put('/songs/:songId', songsCtrl.update)
+
+app.delete('/songs/:songId', songsCtrl.deleteSong)
+
 
 app.get('/*splat', (req, res) => {
     res.render('error.ejs', { message: '404 Page Not Found' })
