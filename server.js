@@ -57,6 +57,10 @@ app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 app.get('/songs', songsCtrl.index)
 
+app.get('/songs/new', songsCtrl.showNewForm)
+
+app.post('/songs', songsCtrl.creat)
+
 
 app.get('/*splat', (req, res) => {
     res.render('error.ejs', { message: '404 Page Not Found' })

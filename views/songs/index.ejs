@@ -3,7 +3,22 @@
     <%- include('../partials/nav') %>
     <main>
         <h1>All songs</h1>
-        <p>Songs will appear here</p>
+        <% if (songs.length === 0) { %>
+                <p>No songs yet.</p>
+        <% } else { %>
+            <div class="songs">
+                <% songs.forEach((song) => { %>
+                    <article class="song-card">
+                        <img src="<%= song.coverImage %>" alt="<%= song.title %> cover">
+                        <h2><%= song.title %></h2>
+                        <p><%= song.artist %> | <%= song.genre %></p>
+
+                    </article>
+                <% }) %>
+            </div>
+
+        <% } %>
     </main>
 
 </body>
+</html>
