@@ -24,7 +24,12 @@ const show = async (req, res) => {
     if (!foundSong) {
         return res.render('error.ejs', {message: 'Song not found'})
     }
-    res.render('songs/show.ejs', {song: foundSong})
+
+    let userHasFavorited = false
+    if (req.session.user) {
+        userHasFavorited = foundSong.favoritedByUsers.includes(req.session.user._id)
+    }
+    res.render('songs/show.ejs', {song: foundSong, userHasFavorited: userHasFavorited})
 }
 
 const edit = async (req, res) => {
@@ -64,6 +69,28 @@ const deleteSong = async (req, res) => {
     res.redirect('/songs')
 }
 
+const favorite = async (req, res) => {
+    const foundSong = await Song.findById(req.params.songId)
+    if (!foundSong) {
+        return res.render('error.ejs', {message: 'Song not found'})
+    }
+
+    foundSong.favoritedByUsers.addToSet(req.session.user._id)
+    await foundSong.save()
+    res.redirect(`/songs/${req.params.songId}`)
+}
+
+const unfavorite = async (req, res) => {
+    const foundSong = await Song.findById(req.params.songId)
+    if (!foundSong) {
+        return res.render('error.ejs', {message: 'Song not found'})
+    }
+
+    foundSong.favoritedByUsers.pull(req.session.user._id)
+    await foundSong.save()
+    res.redirect(`/songs/${req.params.songId}`)
+}
+
 module.exports = {
     index,
     showNewForm,
@@ -71,6 +98,8 @@ module.exports = {
     show,
     edit,
     update,
-    deleteSong
+    deleteSong,
+    favorite,
+    unfavorite
 
 }

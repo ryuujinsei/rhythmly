@@ -15,6 +15,20 @@
                 </form>
             </div>
         <% } %>
+        <p><%= song.favoritedByUsers.length %> favorites</p>
+        <% if (user) { %>
+            <% if (userHasFavorited === true) { %> 
+                <form action="/songs/<%= song._id %>/favorites?_method=DELETE" method="POST">
+                    <button type="submit">Remove from Favorites</button>                
+                </form>
+            <% } else { %>    
+                <form action="/songs/<%= song._id %>/favorites" method="POST">
+                    <button type="submit">Add to Favorites</button>
+                </form>
+            <% } %>
+        <% } else { %>
+            <p><a href="/auth/signin">Sign in</a> to favorite this song.</p>
+        <% } %>
     </main>
 </body>
 </html>

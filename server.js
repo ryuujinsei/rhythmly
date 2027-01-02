@@ -69,6 +69,10 @@ app.put('/songs/:songId', isSignedIn, songsCtrl.update)
 
 app.delete('/songs/:songId', isSignedIn, songsCtrl.deleteSong)
 
+app.post('/songs/:songId/favorites', isSignedIn, songsCtrl.favorite)
+
+app.delete('/songs/:songId/favorites', isSignedIn, songsCtrl.unfavorite)
+
 
 app.get('/*splat', (req, res) => {
     res.render('error.ejs', { message: '404 Page Not Found' })
