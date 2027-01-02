@@ -4,8 +4,14 @@
     <%- include('./partials/nav') %>
     <main>
         <h1><%= user.username %>'s Dashboard</h1>
-        <p>Only signed-in users can see this page.</p>
-        <p><a href="/">Return home</a></p>
+        <h2>Favorite songs</h2>
+        <% if (favoriteSongs.length === 0) { %>
+            <p>No favorites yet.</p>
+        <% } %>
+        <ul>
+            <% favoriteSongs.forEach((song) => { %>
+                <li><a href="/songs/<%= song._id %>"><%= song.title %>, <%= song.artist %></a></li>            <% }) %>
+        </ul>
     </main>
 </body>
 </html>
