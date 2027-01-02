@@ -6,13 +6,15 @@
         <h1><%= song.title %></h1>
         <p><%= song.artist %> | <%= song.album %></p>
         <p> <%= song.genre %> | <%= song.releaseYear %></p>
-        <div class="actions">
-            <a class="button" href="/songs/<%= song._id %>/edit">Edit song</a>
-            <form action="/songs/<%= song._id %>?_method=DELETE" method="POST">
-                <button class="delete-button" type="submit">Delete song</button>
-            </form>
-        </div>
-       
+        <p>Added by <%= song.owner.username %></p>
+        <% if (user && song.owner._id.equals(user._id) === true) { %>
+            <div class="actions">
+                <a class="button" href="/songs/<%= song._id %>/edit">Edit song</a>
+                <form action="/songs/<%= song._id %>?_method=DELETE" method="POST">
+                    <button class="delete-button" type="submit">Delete song</button>
+                </form>
+            </div>
+        <% } %>
     </main>
 </body>
 </html>

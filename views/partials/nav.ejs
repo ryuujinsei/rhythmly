@@ -3,8 +3,8 @@
 
     <div class="nav-links">
         <a href="/songs">Songs</a>
-        <a href="/songs/new">Add song</a>
         <% if (user) { %>
+            <a href="/songs/new">Add song</a>
             <a href="/dashboard">Favorites</a>
 
             <form action="/auth/signout?_method=DELETE" method="POST">

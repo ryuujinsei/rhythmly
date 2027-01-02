@@ -57,17 +57,17 @@ app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 app.get('/songs', songsCtrl.index)
 
-app.get('/songs/new', songsCtrl.showNewForm)
+app.get('/songs/new', isSignedIn, songsCtrl.showNewForm)
 
-app.post('/songs', songsCtrl.creat)
+app.post('/songs', isSignedIn, songsCtrl.creat)
 
 app.get('/songs/:songId', songsCtrl.show)
 
-app.get('/songs/:songId/edit', songsCtrl.edit)
+app.get('/songs/:songId/edit', isSignedIn, songsCtrl.edit)
 
-app.put('/songs/:songId', songsCtrl.update)
+app.put('/songs/:songId', isSignedIn, songsCtrl.update)
 
-app.delete('/songs/:songId', songsCtrl.deleteSong)
+app.delete('/songs/:songId', isSignedIn, songsCtrl.deleteSong)
 
 
 app.get('/*splat', (req, res) => {

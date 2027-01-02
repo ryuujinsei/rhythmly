@@ -13,13 +13,14 @@ const creat = async (req, res) => {
     if (req.body.coverImage === '') {
     delete req.body.coverImage
 }
+    req.body.owner = req.session.user._id
     const createdSong = await Song.create(req.body)
     console.log(createdSong);
     res.redirect('/songs')
 }
 
 const show = async (req, res) => {
-    const foundSong = await Song.findById(req.params.songId)
+    const foundSong = await Song.findById(req.params.songId).populate('owner', 'username')
     if (!foundSong) {
         return res.render('error.ejs', {message: 'Song not found'})
     }
@@ -31,6 +32,9 @@ const edit = async (req, res) => {
     if(!foundSong) {
         return res.render('error.ejs', {message: 'Song not found'})
     }
+    if (foundSong.owner.equals(req.session.user._id) === false) {
+        return res.render('error.ejs', {message: 'Only the owner can do this'})
+    }
     res.render('songs/edit.ejs', {song: foundSong})
 }
 
@@ -38,6 +42,9 @@ const update = async (req, res) => {
     const foundSong = await Song.findById(req.params.songId)
     if (!foundSong) {
         return res.render('error.ejs', {message: 'Song not found'})
+    }
+    if (foundSong.owner.equals(req.session.user._id) === false) {
+        return res.render('error.ejs', {message: 'Only the owner can do this'})
     }
 
     await Song.findByIdAndUpdate(req.params.songId, req.body)
@@ -48,6 +55,9 @@ const deleteSong = async (req, res) => {
     const foundSong = await Song.findById(req.params.songId)
     if (!foundSong) {
         return res.render('error.ejs', {message: 'Song not found'})
+    }
+    if (foundSong.owner.equals(req.session.user._id) === false) {
+        return res.render('error.ejs', {message: 'Only the owner can do this'})
     }
 
     await Song.findByIdAndDelete(req.params.songId)

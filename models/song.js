@@ -26,6 +26,11 @@ const songSchema = new mongoose.Schema({
         type: String,
         default: '/images/song-placeholder.svg',
     },
+    owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
+}
 
 }, {timestamps: true})
 
